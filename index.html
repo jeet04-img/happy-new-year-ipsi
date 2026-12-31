@@ -495,10 +495,12 @@
 <div id="splash">
   <div style="font-size: 2.6rem; margin-bottom: 10px;">🌙✨🎀</div>
   <h1 class="script-title">Hey Ipsi...</h1>
-  <p class="subtitle">Before 2027 begins, I made a little starry corner of the internet just for you. Turn your volume up a bit 🎵</p>
-  <button class="btn-glow" onclick="enterSite()">Open Your 2027 Surprise ✨</button>
+  <p class="subtitle" id="splashSubtitle">Your 2027 surprise unlocks right at midnight. Turn your volume up a bit 🎵</p>
+  <div id="countdownTimer" style="font-size: 2.4rem; font-weight: 700; letter-spacing: 3px; color: #67e8f9; text-shadow: 0 0 18px rgba(103,232,249,0.6); margin-bottom: 24px;">
+    00:00:00
+  </div>
+  <button id="enterBtn" class="btn-glow" onclick="enterSite()" style="display: none;">Open Your 2027 Surprise ✨</button>
 </div>
-
 <div class="container">
   <header>
     <h1>For My Ipsi ✨</h1>
@@ -785,6 +787,27 @@
   function nextSong() { loadSong(currentSong + 1); audio.play().then(() => playPauseBtn.textContent = "⏸").catch(() => {}); }
   function prevSong() { loadSong(currentSong - 1); audio.play().then(() => playPauseBtn.textContent = "⏸").catch(() => {}); }
 
+  // Midnight Countdown (Jan 1, 2027 00:00:00 local time)
+  const targetTime = new Date("January 1, 2027 00:00:00").getTime();
+  const timerEl = document.getElementById("countdownTimer");
+  const enterBtn = document.getElementById("enterBtn");
+  const splashSub = document.getElementById("splashSubtitle");
+
+  function updateCountdown() {
+    const diff = targetTime - Date.now();
+    if (diff <= 0) {
+      timerEl.textContent = "✨ IT'S 2027! ✨";
+      splashSub.textContent = "Happy New Year, Ipsi! Turn your volume up and tap below 🎵❤️";
+      enterBtn.style.display = "inline-block";
+      return;
+    }
+    const h = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, "0");
+    const m = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, "0");
+    const s = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+    timerEl.textContent = `${h}:${m}:${s}`;
+    setTimeout(updateCountdown, 1000);
+  }
+  updateCountdown();
   function enterSite() {
     document.getElementById("splash").classList.add("hidden");
     audio.play().then(() => playPauseBtn.textContent = "⏸").catch(() => {});
