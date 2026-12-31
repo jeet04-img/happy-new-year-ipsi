@@ -716,7 +716,7 @@
   </div>
 </div>
 
-<audio id="audioPlayer" loop></audio>
+<audio id="audioPlayer"></audio>
 
 <script>
   // ==========================================
@@ -767,6 +767,7 @@
     songTitle.textContent = "🎵 " + songs[currentSong].title;
   }
   loadSong(0);
+  audio.addEventListener("ended", nextSong);
 
   function togglePlay() {
     if (audio.paused) {
